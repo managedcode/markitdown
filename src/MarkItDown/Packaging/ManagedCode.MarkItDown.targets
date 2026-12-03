@@ -1,0 +1,12 @@
+<Project>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)models/PaddleOCR.LICENSE.txt"
+          Link="models/PaddleOCR.LICENSE.txt"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)models/v5/*"
+          Link="models/v5/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

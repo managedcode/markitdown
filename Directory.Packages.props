@@ -33,6 +33,7 @@
     <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
     <PackageVersion Include="PDFtoImage" Version="5.4.0" />
+    <PackageVersion Include="RapidOcrNet" Version="4.2.0" />
     <PackageVersion Include="Sep" Version="0.17.1" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Testcontainers.Azurite" Version="4.16.0" />

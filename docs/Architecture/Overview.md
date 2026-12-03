@@ -101,6 +101,7 @@ flowchart LR
 - `Converter Catalog` — code: [`src/MarkItDown/Converters/`](../../src/MarkItDown/Converters/); docs: [`docs/Features/structured-docx-pdf-conversion.md`](../Features/structured-docx-pdf-conversion.md), [`docs/Features/youtube-url-metadata-conversion.md`](../Features/youtube-url-metadata-conversion.md)
 - EPUB and spreadsheet content rules: [`docs/Features/epub-and-spreadsheet-conversion.md`](../Features/epub-and-spreadsheet-conversion.md).
 - `Output Composer` — code: [`src/MarkItDown/Segments/`](../../src/MarkItDown/Segments/); docs: [`docs/ADR/ADR-0003-segment-metadata-contract-for-markdown.md`](../ADR/ADR-0003-segment-metadata-contract-for-markdown.md), [`docs/MetaMD.md`](../MetaMD.md)
+- [Local Page OCR](../Features/local-page-ocr.md) — exact PDF-page and image recognition using the shipped CPU models.
 - `Intelligence Providers` — code: [`src/MarkItDown/Intelligence/`](../../src/MarkItDown/Intelligence/); docs: [`docs/Features/media-and-image-intelligence-enrichment.md`](../Features/media-and-image-intelligence-enrichment.md), [`docs/ADR/ADR-0004-extensible-provider-and-converter-abstractions.md`](../ADR/ADR-0004-extensible-provider-and-converter-abstractions.md)
 - `CLI` — code: [`src/MarkItDown.Cli/`](../../src/MarkItDown.Cli/); entry points: [`src/MarkItDown.Cli/Program.cs`](../../src/MarkItDown.Cli/Program.cs), [`src/MarkItDown.Cli/InteractiveCli.cs`](../../src/MarkItDown.Cli/InteractiveCli.cs)
 

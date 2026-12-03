@@ -35,6 +35,7 @@
       <!-- PDF Support -->
     <PackageReference Include="PdfPig" />
     <PackageReference Include="PDFtoImage" />
+    <PackageReference Include="RapidOcrNet" GeneratePathProperty="true" ExcludeAssets="build" />
     
     <!-- Office Documents Support -->
     <PackageReference Include="DocumentFormat.OpenXml" />
@@ -49,7 +50,29 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Packaging/ManagedCode.MarkItDown.targets" Pack="true" PackagePath="buildTransitive/ManagedCode.MarkItDown.targets" />
+    <None Update="Packaging/PaddleOCR.LICENSE.txt" Pack="true" PackagePath="buildTransitive/models/PaddleOCR.LICENSE.txt"
+          Link="models/PaddleOCR.LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(PkgRapidOcrNet)/models/v5/*" Condition="'$(PkgRapidOcrNet)' != ''"
+          Pack="true" PackagePath="buildTransitive/models/v5/" Link="models/v5/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Packaging/OcrProfiles/Cyrillic/*" Pack="true"
+          PackagePath="buildTransitive/models/v5/%(Filename)%(Extension)" Link="models/v5/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
+
+  <Target Name="VerifyPinnedCyrillicOcrAssets" BeforeTargets="PrepareForBuild;GenerateNuspec">
+    <GetFileHash Files="Packaging/OcrProfiles/Cyrillic/cyrillic_PP-OCRv5_rec_mobile.onnx" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_CyrillicOcrModelHash" />
+    </GetFileHash>
+    <GetFileHash Files="Packaging/OcrProfiles/Cyrillic/ppocrv5_cyrillic_dict.txt" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_CyrillicOcrDictionaryHash" />
+    </GetFileHash>
+    <Error Condition="'$(_CyrillicOcrModelHash)' != '5371ee1ddaa7983cc62d0818d99e982b6804638c85e4f960d59a574094e172e5'"
+           Text="The packaged Cyrillic OCR recognizer does not match the reviewed PaddlePaddle model." />
+    <Error Condition="'$(_CyrillicOcrDictionaryHash)' != 'db40aa52ceb112055be80c694afdf655d5d2c4f7873704524cc16a447ca913ba'"
+           Text="The packaged Cyrillic OCR dictionary does not match the reviewed PaddlePaddle character order." />
+  </Target>
 
 </Project>
