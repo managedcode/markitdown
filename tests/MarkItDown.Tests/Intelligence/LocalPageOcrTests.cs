@@ -2,6 +2,9 @@ using ManagedCode.MimeTypes;
 using MarkItDown.Intelligence.Providers.Local;
 using SkiaSharp;
 using UglyToad.PdfPig;
+using UglyToad.PdfPig.Core;
+using UglyToad.PdfPig.Fonts.Standard14Fonts;
+using UglyToad.PdfPig.Writer;
 
 namespace MarkItDown.Tests;
 
@@ -56,20 +59,14 @@ public sealed class LocalPageOcrTests
         var pdf = Path.Combine(AppContext.BaseDirectory, $"local-page-ocr-{Guid.NewGuid():N}.pdf");
         try
         {
+            using (var bitmap = SKBitmap.Decode(jpeg))
             using (var source = File.OpenRead(jpeg))
-            using (var bitmap = SKBitmap.Decode(source))
-            using (var output = File.Create(pdf))
-            using (var writer = SKDocument.CreatePdf(output))
-            using (var font = new SKFont(SKTypeface.Default, 54))
-            using (var paint = new SKPaint { Color = SKColors.Black, IsAntialias = true })
+            using (var writer = new PdfDocumentBuilder())
             {
-                var native = writer.BeginPage(bitmap.Width, bitmap.Height);
-                native.DrawText(firstPage, 60, 110, SKTextAlign.Left, font, paint);
-                writer.EndPage();
-                var scanned = writer.BeginPage(bitmap.Width, bitmap.Height);
-                scanned.DrawBitmap(bitmap, 0, 0, SKSamplingOptions.Default);
-                writer.EndPage();
-                writer.Close();
+                var font = writer.AddStandard14Font(Standard14Font.Helvetica);
+                writer.AddPage(bitmap.Width, bitmap.Height).AddText(firstPage, 24, new PdfPoint(60, 110), font);
+                writer.AddPage(bitmap.Width, bitmap.Height).AddJpeg(source, new PdfRectangle(0, 0, bitmap.Width, bitmap.Height));
+                await File.WriteAllBytesAsync(pdf, writer.Build());
             }
 
             using (var document = PdfDocument.Open(pdf))
